@@ -1,11 +1,5 @@
-from django.contrib.auth.models import Group, User
 from rest_framework import serializers
 from .models import Education,Experience,Project,Certificate,Publication,Achievement,PortfolioImage
-
-class UserSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = User
-        fields = ['id', 'username', 'email', 'groups']
 
 class EducationSerializer(serializers.ModelSerializer):
     class Meta:

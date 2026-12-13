@@ -27,8 +27,8 @@ function Main() {
                         <Typewriter />
                     </div>
                     <p className="dark:text-[#ccc] text-justify leading-loose pt-5 font-[400] mt-[-.8rem] text-custom-18 sm:text-[1rem] w-[90%] md:w-[95%] tm:w-full sm:w-full sm:mt-0">
-                    I am a Software Engineering graduate from NUST with a passion for AI model development. I have led diverse projects, gaining expertise in Python, Java, JavaScript, C++, Ruby, and Dart.
-                     My experience includes frameworks like Flutter, Ruby on Rails (RoR), TensorFlow, Keras, Pytorch, and the YOLO family (v5, v8, NAS), along with databases such as Postgresql, MS SQL, MongoDB, and Firebase, allowing me to build end-to-end solutions.
+                    I build AI and automation software with Python, from first version to production. My work covers LLM-powered applications, document processing, desktop automation and automated testing. I've also published Flutter apps on Google Play and the App Store, and built Ruby on Rails backends.
+                    I studied Software Engineering at NUST, where my final-year project, AI Gallery Genie, won the Rector's Gold Medal. I'm also a Claude Certified Architect – Foundations.
                     </p>
                 </div>
                 <div className="flex py-[10px] tm:mt-[40px] items-start mt-[-30px] tm:pr-0 sm:pr-0 sm:justify-between sm:flex-col">

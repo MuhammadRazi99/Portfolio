@@ -101,8 +101,8 @@ if (isError) {
         <Navbar />
         <Main />
 
-        <Education education={eduQuery.data?.results} />
         <Experiences experience={expQuery.data?.results} />
+        <Education education={eduQuery.data?.results} />
         <Achievement achievement={achQuery.data?.results} />
         <Projects project={projQuery.data?.results} />
         <Certificate certificate={certQuery.data?.results} />

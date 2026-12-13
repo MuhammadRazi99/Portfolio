@@ -6,7 +6,8 @@ frontend2/node_modules
 frontend2/.pnp
 
 .pnp.js
-portfolioEnv
+portfolioEnv*
+db.sqlite3
 # testing
 /coverage
 

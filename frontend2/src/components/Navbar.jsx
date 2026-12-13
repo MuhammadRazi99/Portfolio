@@ -1,12 +1,23 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { GiHamburgerMenu } from 'react-icons/gi';
-import { TbWorldCode } from 'react-icons/tb';
+
+// Used by both the desktop and the phone menu, in page order.
+const SECTIONS = [
+    { id: 'main', label: 'Home' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'education', label: 'Education' },
+    { id: 'achievement', label: 'Achievement' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'certificates', label: 'Certificates' },
+    { id: 'publications', label: 'Publications' },
+];
 
 function Navbar() {
     // const [colorTheme, setColorTheme] = useState('light');
     const [showMenu, setShowMenu] = useState(false);
 
     const scrollToComponent = (componentId) => {
+        setShowMenu(false);
         const component = document.getElementById(componentId);
         if (component) {
             component.scrollIntoView({
@@ -20,7 +31,7 @@ function Navbar() {
 
     const handleWindowResize = useCallback(() => {
         const screenWidth = window.innerWidth;
-        if (screenWidth > 640 && showMenu) {
+        if (screenWidth >= 1024 && showMenu) {
             setShowMenu(false);
         }
     }, [showMenu]);
@@ -35,60 +46,28 @@ function Navbar() {
     return (
         <>
             <div className="flex fixed top-0 w-full z-50 justify-between py-[1rem] pl-[3.5rem] pr-[3.5rem] sm:px-[1.5rem] items-center bg-[#2e8b57;]">
-            <TbWorldCode alt="logo" className="h-[2vw] min-h-[35px] w-[7.8125vw] min-w-[134px] sm:h-[1.8rem] sm:w-[7rem]" />
-                {/* {colorTheme === 'dark' ? (
-                    <TbWorldCode alt="logo" className="h-[2vw] min-h-[35px] w-[7.8125vw] min-w-[134px] sm:h-[1.8rem] sm:w-[7rem]" />
-                ) : (
-                    <TbWorldCode className="h-[2w] min-h-[35px] w-[7.8125vw] min-w-[134px] sm:h-[1.8rem] sm:w-[7rem]" />
-                )} */}
+                <button
+                    aria-label="Razi, back to top"
+                    className="h-[35px] font-[700] text-[1.5rem] leading-none tracking-wider text-black dark:text-white"
+                    onClick={() => scrollToComponent('main')}
+                >
+                    Razi
+                </button>
                 {!showMenu && (
-                    <ul className="hidden tm:block sm:block md:flex font-[500] text-black dark:text-white dark:font-[300] text-custom-20 gap-[5rem] md:gap-[3rem] lg:gap-4rem">
-                        <button
-                            className="tracking-wider hover:after:bg-black dark:hover:after:bg-[#2e8b57;]"
-                            onClick={() => scrollToComponent('main')}
-                        >
-                            Home
-                        </button>
-                        <button
-                            className="tracking-wider hover:after:bg-black dark:hover:after:bg-[#2e8b57;]"
-                            onClick={() => scrollToComponent('education')}
-                        >
-                            Education
-                        </button>
-                        <button
-                            className="tracking-wider hover:after:bg-black dark:hover:after:bg-[#2e8b57;]"
-                            onClick={() => scrollToComponent('experience')}
-                        >
-                            Experience
-                        </button>
-                        <button
-                            className="tracking-wider hover:after:bg-black dark:hover:after:bg-[#2e8b57;]"
-                            onClick={() => scrollToComponent('achievement')}
-                        >
-                            Achievement
-                        </button>
-                        <button
-                            className="tracking-wide hover:after:bg-black dark:hover:after:bg-[#2e8b57;]"
-                            onClick={() => scrollToComponent('projects')}
-                        >
-                            Projects
-                        </button>
-                        <button
-                            className="tracking-wider hover:after:bg-black dark:hover:after:bg-[#2e8b57;]"
-                            onClick={() => scrollToComponent('certificates')}
-                        >
-                            Certificates
-                        </button>
-                        <button
-                            className="tracking-wider hover:after:bg-black dark:hover:after:bg-[#2e8b57;]"
-                            onClick={() => scrollToComponent('publications')}
-                        >
-                            Publications
-                        </button>
+                    <ul className="hidden lg:flex font-[500] text-black dark:text-white dark:font-[300] text-custom-20 gap-[2rem] xl:gap-[3rem]">
+                        {SECTIONS.map(({ id, label }) => (
+                            <button
+                                key={id}
+                                className="tracking-wider hover:after:bg-black dark:hover:after:bg-[#2e8b57;]"
+                                onClick={() => scrollToComponent(id)}
+                            >
+                                {label}
+                            </button>
+                        ))}
                     </ul>
                 )}
                 <div className="flex">
-                    <div className="tm:hidden sm:hidden absolute top-[1.5rem] right-[3.5rem]">
+                    <div className="lg:hidden absolute top-[1.5rem] right-[3.5rem]">
                         <GiHamburgerMenu
                             className="h-6 w-6 cursor-pointer"
                             onClick={() => setShowMenu(!showMenu)}
@@ -96,48 +75,15 @@ function Navbar() {
                     </div>
                     {showMenu && (
                         <ul className="flex flex-col font-[500] text-black dark:font-[300] text-custom-20 gap-[2rem] md:gap-[3rem] lg:gap-2rem absolute top-[4.5rem] right-[3.5rem] z-10 bg-[#fdd6cf] p-4 shadow-md rounded">
-                            <button
-                                className="tracking-wider hover:after:bg-black dark:hover:after:bg-[#2e8b57;]"
-                                onClick={() => scrollToComponent('main')}
-                            >
-                                Home
-                            </button>
-                            <button
-                                className="tracking-wider hover:after:bg-black dark:hover:after:bg-[#2e8b57;]"
-                                onClick={() => scrollToComponent('education')}
-                            >
-                                Education
-                            </button>
-                            <button
-                                className="tracking-wider hover:after:bg-black dark:hover:after:bg-[#2e8b57;]"
-                                onClick={() => scrollToComponent('experience')}
-                            >
-                                Experience
-                            </button>
-                            <button
-                                className="tracking-wider hover:after:bg-black dark:hover:after:bg-[#2e8b57;]"
-                                onClick={() => scrollToComponent('achievement')}
-                            >
-                                Achievement
-                            </button>
-                            <button
-                                className="tracking-wide hover:after:bg-black dark:hover:after:bg-[#2e8b57;] "
-                                onClick={() => scrollToComponent('projects')}
-                            >
-                                Projects
-                            </button>
-                            <button
-                                className="tracking-wider hover:after:bg-black dark:hover:after:bg-[#2e8b57;] f"
-                                onClick={() => scrollToComponent('certificates')}
-                            >
-                                Certificates
-                            </button>
-                            <button
-                                className="tracking-wider hover:after:bg-black dark:hover:after:bg-[#2e8b57;] f"
-                                onClick={() => scrollToComponent('publications')}
-                            >
-                                Publications
-                            </button>
+                            {SECTIONS.map(({ id, label }) => (
+                                <button
+                                    key={id}
+                                    className="tracking-wider hover:after:bg-black dark:hover:after:bg-[#2e8b57;]"
+                                    onClick={() => scrollToComponent(id)}
+                                >
+                                    {label}
+                                </button>
+                            ))}
                         </ul>
                     )}
                 </div>

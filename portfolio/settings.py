@@ -62,7 +62,19 @@ INSTALLED_APPS = [
 ]
 REST_FRAMEWORK = {
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
-    'PAGE_SIZE': 20
+    'PAGE_SIZE': 20,
+    # Vercel sets X-Forwarded-For; use its last entry so clients can't spoof their IP.
+    'NUM_PROXIES': 1,
+    'DEFAULT_THROTTLE_RATES': {'chatbot': '10/day'},
+}
+
+# Shared across Vercel instances (in-memory would reset per instance).
+# Requires a one-time `python manage.py createcachetable`.
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.db.DatabaseCache',
+        'LOCATION': 'django_cache',
+    }
 }
 
 MIDDLEWARE = [
@@ -99,7 +111,6 @@ SESSION_COOKIE_HTTPONLY = True
 SESSION_SAVE_EVERY_REQUEST = True
 
 # Add these security settings
-SECURE_BROWSER_XSS_FILTER = True
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = 'DENY'
 
