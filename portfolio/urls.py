@@ -30,4 +30,5 @@ urlpatterns = [
 # if settings.DEBUG:
 #     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
-urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# Dev only: static() is a no-op when DEBUG is off. Serve just the uploads folder, not the whole project.
+urlpatterns += static('/uploads/', document_root=settings.BASE_DIR / 'uploads')

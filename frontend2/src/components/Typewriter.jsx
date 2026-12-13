@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 
 const Typewriter = () => {
   const strings = useMemo(() => [
+    'Python Developer',
     'AI Engineer',
     'ML Engineer',
     'Flutter Developer',
@@ -9,7 +10,7 @@ const Typewriter = () => {
     'Mobile App Developer',
     'Ruby on Rails Developer',
     'Langchain Developer',
-    'Forward Deployment Engineer (FDE)'
+    'Forward Deployed Engineer (FDE)'
   ], []);
   
   const [currentStringIndex, setCurrentStringIndex] = useState(0);

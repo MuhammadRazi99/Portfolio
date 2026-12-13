@@ -1,5 +1,5 @@
-export const baseURL = "https://muhammad-razi-ur-rehman-portfolio-backend.vercel.app";
-// export const baseURL = "http://localhost:8000";
+// `npm run dev` reads VITE_API_URL from .env.development; production builds use the default.
+export const baseURL = import.meta.env.VITE_API_URL ?? "https://muhammad-razi-ur-rehman-portfolio-backend.vercel.app";
 
 export function getCookie(name) {
     let cookieValue = null;
